@@ -23,3 +23,19 @@ let percolates forest =
   spread forest ~from: q; 
   let check_burn forest = Array.mem 2 forest.(Array.length forest - 1) in
   check_burn forest
+
+let to_string forest =
+  let get_emoji n = if n = 0 then "⬛" else if n = 1 then "🟩" else "🔥" in
+  let size = Array.length forest in
+  let rec loop r c =
+    if r < size then
+      if c < size then begin
+        print_string (get_emoji forest.(r).(c));
+        loop r (c + 1) 
+      end
+      else begin
+        print_newline ();
+        loop (r + 1) 0 
+      end in
+  loop 0 0
+

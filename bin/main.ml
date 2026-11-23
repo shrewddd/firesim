@@ -1,6 +1,5 @@
 let seed = 2718281828459045235
 let seed = 3141592653589793238
-let random = Random.init seed
 let matrix_size = 40
 let density = 0.624917
 

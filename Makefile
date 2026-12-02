@@ -1,4 +1,4 @@
-.PHONY: test benchmark check baseline
+.PHONY: test benchmark check baseline compare
 
 test:
 	dune test
@@ -10,3 +10,7 @@ check: test benchmark
 
 baseline:
 	@$(MAKE) --no-print-directory benchmark > bench/baseline.txt
+
+compare:
+	@$(MAKE) --no-print-directory benchmark > bench/current.txt
+	@dune exec bench/bench_diff.exe

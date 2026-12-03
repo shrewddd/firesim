@@ -1,24 +1,24 @@
                                                                         
   Name           Time/Run   mWd/Run   mjWd/Run   Prom/Run   Percentage  
  -------------- ---------- --------- ---------- ---------- ------------ 
-  generate 64     25.06us   20.66kw    337.21w    337.21w       54.77%  
-  ignite 64       25.40us   20.91kw    338.84w    338.84w       55.50%  
-  spread 64       45.72us   31.74kw    760.57w    760.57w       99.89%  
-  percolate 64    45.77us   31.74kw    764.95w    764.95w      100.00%  
+  generate 64     24.92us   20.66kw    337.14w    337.14w       56.28%  
+  ignite 64       25.19us   20.79kw    338.31w    338.31w       56.89%  
+  spread 64       44.27us   26.20kw    486.58w    486.58w      100.00%  
+  percolate 64    42.31us   26.21kw                             95.56%  
                                                                         
-                                                                            
-  Name            Time/Run   mWd/Run   mjWd/Run      Prom/Run   Percentage  
- --------------- ---------- --------- ---------- ------------- ------------ 
-  generate 512      2.08ms    1.05Mw   263.19kw        18.06w       53.33%  
-  ignite 512        2.08ms    1.05Mw   263.19kw        18.04w       53.35%  
-  spread 512        3.89ms    1.35Mw   427.23kw   164_060.34w       99.71%  
-  percolate 512     3.90ms    1.35Mw   424.42kw   161_249.23w      100.00%  
-                                                                            
-                                                                                 
-  Name             Time/Run    mWd/Run   mjWd/Run         Prom/Run   Percentage  
- ---------------- ---------- ---------- ---------- ---------------- ------------ 
-  generate 4096    113.71ms    67.11Mw    16.79Mw           20.01w       22.59%  
-  ignite 4096      113.14ms    67.12Mw    16.79Mw           19.91w       22.48%  
-  spread 4096      503.28ms   112.93Mw    62.58Mw   45_790_036.10w      100.00%  
-  percolate 4096   497.08ms   112.93Mw    62.47Mw   45_687_539.66w       98.77%  
-                                                                                 
+                                                                           
+  Name            Time/Run   mWd/Run   mjWd/Run     Prom/Run   Percentage  
+ --------------- ---------- --------- ---------- ------------ ------------ 
+  generate 512      2.11ms    1.05Mw   263.19kw       18.06w       61.91%  
+  ignite 512        2.12ms    1.05Mw   263.19kw       18.04w       62.19%  
+  spread 512        3.36ms    1.20Mw   301.35kw   38_177.75w       98.65%  
+  percolate 512     3.40ms    1.20Mw   306.65kw   43_478.94w      100.00%  
+                                                                           
+                                                                                
+  Name             Time/Run   mWd/Run   mjWd/Run         Prom/Run   Percentage  
+ ---------------- ---------- --------- ---------- ---------------- ------------ 
+  generate 4096    116.83ms   67.11Mw    16.79Mw           20.01w       27.71%  
+  ignite 4096      117.36ms   67.12Mw    16.79Mw           19.91w       27.84%  
+  spread 4096      420.82ms   90.02Mw    39.55Mw   22_769_293.29w       99.83%  
+  percolate 4096   421.54ms   90.02Mw    39.56Mw   22_778_909.83w      100.00%  
+                                                                                

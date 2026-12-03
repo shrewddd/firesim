@@ -5,7 +5,7 @@ val generate_forest :
   unit ->
   int array array
 
-val ignite : int array array -> (int * int) Queue.t
-val spread : int array array -> from:(int * int) Queue.t -> unit
+val ignite : int array array -> (int) Queue.t
+val spread : int array array -> from:(int) Queue.t -> unit
 val percolates : int array array -> bool
 val to_string : int array array -> unit

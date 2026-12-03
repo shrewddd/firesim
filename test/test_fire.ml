@@ -63,7 +63,7 @@ let%test "ignite-01" =
     |]
   in
   let q = Fire.ignite f in
-  q |> Queue.to_seq |> List.of_seq = [ (0, 0); (0, 3); (0, 4) ]
+  q |> Queue.to_seq |> List.of_seq = [ 0; 3; 4 ]
   && f
      = [|
          [| 2; 0; 0; 2; 2 |];
@@ -109,7 +109,7 @@ let%test "ignite-03" =
     |]
   in
   let q = Fire.ignite f in
-  q |> Queue.to_seq |> List.of_seq = [ (0, 4) ]
+  q |> Queue.to_seq |> List.of_seq = [ 4 ]
   && f
      = [|
          [| 0; 0; 0; 0; 2 |];

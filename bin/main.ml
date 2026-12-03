@@ -6,9 +6,9 @@ let density = 0.624917
 let () =
   let r = Random.State.make [| seed |] in
   let f = Fire.generate_forest ~random_state:r ~size:matrix_size ~density () in
-  Fire.to_string f;
+  Fire.to_string f ~size:matrix_size;
   print_newline ();
   ignore (read_line ());
-  let t = Fire.percolates f in
-  Fire.to_string f;
+  let t = Fire.percolates f ~size:matrix_size in
+  Fire.to_string f ~size:matrix_size;
   Printf.printf "%b\n" t

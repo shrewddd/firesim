@@ -9,16 +9,16 @@ let generate size =
 
 let ignite size =
   let f = generate size in
-  Fire.ignite f
+  Fire.ignite f ~size
 
 let spread size =
   let f = generate size in
-  let q = Fire.ignite f in
-  Fire.spread f ~from:q
+  let q = Fire.ignite f ~size in
+  Fire.spread f ~size ~from:q
 
 let percolates size =
   let f = generate size in
-  Fire.percolates f
+  Fire.percolates f ~size
 
 let bench size =
   let test name f =

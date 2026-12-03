@@ -11,53 +11,29 @@ let ignite forest =
   Array.mapi_inplace
     (fun i v ->
       if v = 1 then (
-        Queue.push (i) q;
+        Queue.push i q;
         2)
       else v)
     forest.(0);
   q
 
-let rec spread forest ~from:(q : (int) Queue.t) =
+let rec spread forest ~from:(q : int Queue.t) =
   if not (Queue.is_empty q) then (
     let i = Queue.pop q in
     let c = i mod Array.length forest in
     let r = (i - c) / Array.length forest in
-    if
-      r + 1 >= 0
-      && c >= 0
-      && r + 1 < Array.length forest
-      && c < Array.length forest.(0)
-      && forest.(r + 1).(c) = 1
-    then (
+    if r + 1 < Array.length forest && forest.(r + 1).(c) = 1 then (
       forest.(r + 1).(c) <- 2;
-      Queue.push ((r + 1) * Array.length forest + c) q);
-    if
-      r - 1 >= 0
-      && c >= 0
-      && r - 1 < Array.length forest
-      && c < Array.length forest.(0)
-      && forest.(r - 1).(c) = 1
-    then (
+      Queue.push (((r + 1) * Array.length forest) + c) q);
+    if r - 1 >= 0 && forest.(r - 1).(c) = 1 then (
       forest.(r - 1).(c) <- 2;
-      Queue.push ((r - 1) * Array.length forest + c) q);
-    if
-      r >= 0
-      && c + 1 >= 0
-      && r < Array.length forest
-      && c + 1 < Array.length forest.(0)
-      && forest.(r).(c + 1) = 1
-    then (
+      Queue.push (((r - 1) * Array.length forest) + c) q);
+    if c + 1 < Array.length forest.(0) && forest.(r).(c + 1) = 1 then (
       forest.(r).(c + 1) <- 2;
-      Queue.push (r * Array.length forest + c + 1) q);
-    if
-      r >= 0
-      && c - 1 >= 0
-      && r < Array.length forest
-      && c - 1 < Array.length forest.(0)
-      && forest.(r).(c - 1) = 1
-    then (
+      Queue.push ((r * Array.length forest) + c + 1) q);
+    if c - 1 >= 0 && forest.(r).(c - 1) = 1 then (
       forest.(r).(c - 1) <- 2;
-      Queue.push (r * Array.length forest + c - 1) q);
+      Queue.push ((r * Array.length forest) + c - 1) q);
     spread forest ~from:q)
 
 let percolates forest =
